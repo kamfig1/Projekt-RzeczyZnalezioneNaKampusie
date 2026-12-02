@@ -1,8 +1,67 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CampusFind</title><link rel="stylesheet" href="styles.css"></head><body>
-<header><a class="brand" href="#start">campusfind</a><nav><a href="#start">start</a><a href="#lista">lista</a><a href="#formularz">zgłoś rzecz</a></nav></header>
-<main><section id="start" class="view"><h1>Rzeczy znalezione na kampusie</h1><div class="cards"><article><p>Przeglądaj znalezione rzeczy</p><a href="#lista">Przejdź do listy</a></article><article><p>Zgłoś znalezioną rzecz</p><a href="#formularz">Dodaj zgłoszenie</a></article></div></section>
-<section id="lista" class="view" hidden><h1>Lista znalezionych rzeczy</h1><p>Tu pojawi się lista zgłoszeń.</p><a href="#szczegoly">Przejdź do szczegółów</a></section>
-<section id="szczegoly" class="view" hidden><h1>Szczegóły przedmiotu</h1><p>Tu pojawią się informacje o przedmiocie.</p><a href="#lista">Wróć do listy</a></section>
-<section id="formularz" class="view" hidden><h1>Zgłoś znalezioną rzecz</h1><p>Tu pojawi się formularz zgłoszenia.</p><a href="#start">Wróć na start</a></section></main>
-<footer>CampusFind – rzeczy znalezione na kampusie</footer><script src="app.js"></script></body></html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusFind</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <a class="brand" href="#start">campusfind</a>
+        <nav>
+            <a href="#start">Start</a>
+            <a href="#lista">Lista</a>
+            <a href="#formularz">Zgłoś rzecz</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="start" class="view">
+            <h1>Rzeczy znalezione na kampusie</h1>
+            <div class="cards">
+                <article>
+                    <p>Przeglądaj znalezione rzeczy</p>
+                    <a href="#lista">Przejdź do listy</a>
+                </article>
+                <article>
+                    <p>Zgłoś znalezioną rzecz</p>
+                    <a href="#formularz">Dodaj zgłoszenie</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="lista" class="view" hidden>
+            <h1>Lista znalezionych rzeczy</h1>
+            <p>Przeglądaj przedmioty znalezione na kampusie.</p>
+
+            <div id="lista-przedmiotow"></div>
+
+            <a href="#start">Wróć na start</a>
+        </section>
+
+        <section id="szczegoly" class="view" hidden>
+            <h1>Szczegóły przedmiotu</h1>
+            <p>Tu pojawią się informacje o przedmiocie.</p>
+            <a href="#lista">Wróć do listy</a>
+        </section>
+
+        <section id="formularz" class="view" hidden>
+            <h1>Zgłoś znalezioną rzecz</h1>
+            <p>Tu pojawi się formularz zgłoszenia.</p>
+            <a href="#start">Wróć na start</a>
+        </section>
+
+    </main>
+
+    <footer>
+        CampusFind – rzeczy znalezione na kampusie
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
