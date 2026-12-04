@@ -362,3 +362,42 @@ nav a:hover {
     }
 }
 
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    background: #1e3a5f;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+    outline: 3px solid #1769aa;
+    outline-offset: 3px;
+}
+
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #1769aa;
+    outline-offset: 3px;
+}
+
+header a:focus-visible {
+    outline: 3px solid white;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
