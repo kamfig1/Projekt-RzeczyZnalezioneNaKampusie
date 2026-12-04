@@ -246,8 +246,20 @@ document.getElementById('wyczysc-filtry')
     });
 
 
+
+document.querySelector('.skip-link')
+    .addEventListener('click', function(event) {
+        event.preventDefault();
+
+        const tresc = document.getElementById('glowna-tresc');
+
+        tresc.focus();
+        tresc.scrollIntoView();
+    });
+
 window.addEventListener('hashchange', showView);
 
 showView();
 loadItems();
+
 
