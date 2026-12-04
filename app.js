@@ -12,6 +12,26 @@ function showView() {
             ? id : 'start'
         );
     });
+    
+const aktywnyWidok =
+    target && target.classList.contains('view')
+    ? id : 'start';
+
+document.querySelectorAll('nav a').forEach(link => {
+    const aktywny =
+        link.getAttribute('href') === '#' + aktywnyWidok ||
+        (aktywnyWidok === 'szczegoly' &&
+         link.getAttribute('href') === '#lista');
+
+    link.classList.toggle('aktywny', aktywny);
+
+    if (aktywny) {
+        link.setAttribute('aria-current',
+            aktywnyWidok === 'szczegoly' ? 'location' : 'page');
+    } else {
+        link.removeAttribute('aria-current');
+    }
+});
 
     if (id === 'szczegoly') {
         const params = new URLSearchParams(query);
