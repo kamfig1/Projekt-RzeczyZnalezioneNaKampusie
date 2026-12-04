@@ -50,9 +50,44 @@ async function loadItems() {
 function renderItems() {
     const lista = document.getElementById('lista-przedmiotow');
 
-    lista.innerHTML = '';
 
-    items.forEach(item => {
+lista.innerHTML = '';
+
+const szukanaFraza = document
+    .getElementById('wyszukiwarka')
+    .value.trim().toLowerCase();
+
+const wybranaKategoria = document
+    .getElementById('filtr-kategorii').value;
+
+const wyniki = items.filter(item => {
+    const tekst = [
+        item.nazwa,
+        item.kategoria,
+        item.miejsce,
+        item.opis
+    ].join(' ').toLowerCase();
+
+    const pasujeTekst = tekst.includes(szukanaFraza);
+
+    const pasujeKategoria =
+        wybranaKategoria === '' ||
+        item.kategoria.toLowerCase() ===
+        wybranaKategoria.toLowerCase();
+
+    return pasujeTekst && pasujeKategoria;
+});
+
+document.getElementById('liczba-wynikow').textContent =
+    'Liczba wyników: ' + wyniki.length;
+
+if (wyniki.length === 0) {
+    lista.textContent = 'Nie znaleziono przedmiotów.';
+    return;
+}
+
+wyniki.forEach(item => {
+
         const element = document.createElement('article');
         element.className = 'przedmiot';
 
@@ -195,7 +230,24 @@ formularz.addEventListener('submit', function(event) {
     }
 });
 
+
+document.getElementById('wyszukiwarka')
+    .addEventListener('input', renderItems);
+
+document.getElementById('filtr-kategorii')
+    .addEventListener('change', renderItems);
+
+document.getElementById('wyczysc-filtry')
+    .addEventListener('click', function() {
+        document.getElementById('wyszukiwarka').value = '';
+        document.getElementById('filtr-kategorii').value = '';
+
+        renderItems();
+    });
+
+
 window.addEventListener('hashchange', showView);
 
 showView();
 loadItems();
+
