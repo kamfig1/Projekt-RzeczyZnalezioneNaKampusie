@@ -187,6 +187,29 @@ function dzisiejszaData() {
 poleDaty.value = dzisiejszaData();
 poleDaty.max = dzisiejszaData();
 
+function pokazBlad(id, komunikat) {
+    const pole = document.getElementById(id);
+    const blad = document.getElementById('blad-' + id);
+
+    blad.textContent = komunikat;
+    pole.classList.add('pole-z-bledem');
+    pole.setAttribute('aria-invalid', 'true');
+}
+
+function wyczyscBledy() {
+    document.querySelectorAll('.blad-pola').forEach(element => {
+        element.textContent = '';
+    });
+
+    document.querySelectorAll('.pole-z-bledem').forEach(pole => {
+        pole.classList.remove('pole-z-bledem');
+        pole.removeAttribute('aria-invalid');
+    });
+
+    document.getElementById('komunikat-formularza')
+        .textContent = '';
+}
+
 formularz.addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -200,10 +223,62 @@ formularz.addEventListener('submit', function(event) {
     const opis = document.getElementById('opis').value.trim();
     const wartosc = document.getElementById('wartosc').value;
 
-    if (!nazwa || !kategoria || !miejsce || !data || !odbior) {
-        komunikat.textContent = 'Uzupełnij wszystkie wymagane pola.';
-        return;
+wyczyscBledy();
+
+let poprawny = true;
+
+if (!nazwa) {
+    pokazBlad('nazwa', 'Wpisz nazwę znalezionego przedmiotu.');
+    poprawny = false;
+}
+
+if (!kategoria) {
+    pokazBlad('kategoria', 'Wybierz kategorię przedmiotu.');
+    poprawny = false;
+}
+
+if (!miejsce) {
+    pokazBlad('miejsce', 'Wpisz miejsce znalezienia przedmiotu.');
+    poprawny = false;
+}
+
+if (!data) {
+    pokazBlad('data', 'Wybierz datę znalezienia.');
+    poprawny = false;
+} else if (data > dzisiejszaData()) {
+    pokazBlad('data', 'Data nie może być przyszła. Wybierz dzisiejszą lub wcześniejszą datę.');
+    poprawny = false;
+}
+
+if (!odbior) {
+    pokazBlad('odbior', 'Podaj miejsce odbioru przedmiotu.');
+    poprawny = false;
+}
+
+const poleWartosci = document.getElementById('wartosc');
+
+if (poleWartosci.validity.badInput ||
+    poleWartosci.validity.rangeUnderflow ||
+    poleWartosci.validity.stepMismatch ||
+    (wartosc !== '' && !Number.isFinite(Number(wartosc)))) {
+
+    pokazBlad('wartosc', 'Podaj poprawną kwotę nie mniejszą niż 0 zł, z maksymalnie dwoma miejscami po przecinku.');
+    poprawny = false;
+}
+
+if (!poprawny) {
+    komunikat.textContent = 'Popraw zaznaczone pola formularza.';
+
+    const pierwszeBlednePole =
+        document.querySelector('.pole-z-bledem');
+
+    if (pierwszeBlednePole) {
+        pierwszeBlednePole.focus();
     }
+
+    return;
+}
+
 
     if (data > dzisiejszaData()) {
         komunikat.textContent = 'Data nie może być przyszła.';
