@@ -1,4 +1,4 @@
- {
+* {
     box-sizing: border-box;
 }
 
@@ -64,3 +64,87 @@ footer {
     padding: 20px;
     text-align: center;
 }
+
+
+
+#formularz-zgloszenia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+#formularz-zgloszenia label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#formularz-zgloszenia input,
+#formularz-zgloszenia select,
+#formularz-zgloszenia textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b0b0b0;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+#formularz-zgloszenia textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#formularz-zgloszenia input:focus,
+#formularz-zgloszenia select:focus,
+#formularz-zgloszenia textarea:focus {
+    outline: 2px solid #1769aa;
+    outline-offset: 2px;
+}
+
+#formularz-zgloszenia button {
+    background-color: #123f69;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#formularz-zgloszenia button:hover {
+    background-color: #0c2d4d;
+}
+
+#formularz-zgloszenia button:focus-visible {
+    outline: 3px solid #1769aa;
+    outline-offset: 3px;
+}
+
+#komunikat-formularza {
+    font-weight: bold;
+    color: #333333;
+}
+
+
+@media (max-width: 600px) {
+    #formularz-zgloszenia {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    #formularz-zgloszenia button {
+        width: 100%;
+    }
+}
+
