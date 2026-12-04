@@ -1,3 +1,4 @@
+
 let items = [];
 
 function showView() {
@@ -26,29 +27,15 @@ async function loadItems() {
             throw new Error('Błąd pobierania danych');
         }
 
-        items = await response.json();
+        const originalItems = await response.json();
 
-        const lista = document.getElementById('lista-przedmiotow');
+        const savedItems = JSON.parse(
+            localStorage.getItem('campusfind-items') || '[]'
+        );
 
-        lista.innerHTML = '';
+        items = [...originalItems, ...savedItems];
 
-        items.forEach(item => {
-            const element = document.createElement('article');
-            element.className = 'przedmiot';
-
-            element.innerHTML = `
-                <h2>${item.nazwa}</h2>
-                <p>Kategoria: ${item.kategoria}</p>
-                <p>Miejsce: ${item.miejsce}</p>
-                <p>Data znalezienia: ${item.data}</p>
-                <a href="#szczegoly?id=${item.id}">
-                    Zobacz szczegóły
-                </a>
-            `;
-
-            lista.appendChild(element);
-        });
-
+        renderItems();
         showView();
 
     } catch (error) {
@@ -60,25 +47,153 @@ async function loadItems() {
     }
 }
 
+function renderItems() {
+    const lista = document.getElementById('lista-przedmiotow');
+
+    lista.innerHTML = '';
+
+    items.forEach(item => {
+        const element = document.createElement('article');
+        element.className = 'przedmiot';
+
+        const heading = document.createElement('h2');
+        heading.textContent = item.nazwa;
+        element.appendChild(heading);
+
+        [
+            `Kategoria: ${item.kategoria}`,
+            `Miejsce: ${item.miejsce}`,
+            `Data znalezienia: ${item.data}`
+        ].forEach(text => {
+            const paragraph = document.createElement('p');
+            paragraph.textContent = text;
+            element.appendChild(paragraph);
+        });
+
+        const link = document.createElement('a');
+        link.href = '#szczegoly?id=' + encodeURIComponent(item.id);
+        link.textContent = 'Zobacz szczegóły';
+
+        element.appendChild(link);
+        lista.appendChild(element);
+    });
+}
+
 function showDetails(id) {
     const item = items.find(item => String(item.id) === id);
     const details = document.getElementById('dane-przedmiotu');
+
+    details.innerHTML = '';
 
     if (!item) {
         details.textContent = 'Nie znaleziono przedmiotu.';
         return;
     }
 
-    details.innerHTML = `
-        <h2>${item.nazwa}</h2>
-        <p><strong>Kategoria:</strong> ${item.kategoria}</p>
-        <p><strong>Miejsce znalezienia:</strong> ${item.miejsce}</p>
-        <p><strong>Data znalezienia:</strong> ${item.data}</p>
-        <p><strong>Miejsce odbioru:</strong> ${item.odbior}</p>
-        <p><strong>Opis:</strong> ${item.opis}</p>
-        <p><strong>Wartość szacunkowa:</strong> ${item.wartosc} zł</p>
-    `;
+    const heading = document.createElement('h2');
+    heading.textContent = item.nazwa;
+    details.appendChild(heading);
+
+    const fields = [
+        ['Kategoria', item.kategoria],
+        ['Miejsce znalezienia', item.miejsce],
+        ['Data znalezienia', item.data],
+        ['Miejsce odbioru', item.odbior],
+        ['Opis', item.opis || 'Brak opisu'],
+        ['Wartość szacunkowa',
+            item.wartosc != null && item.wartosc !== ''
+            ? item.wartosc + ' zł' : 'Nie podano']
+    ];
+
+    fields.forEach(([label, value]) => {
+        const paragraph = document.createElement('p');
+        const strong = document.createElement('strong');
+
+        strong.textContent = label + ': ';
+        paragraph.appendChild(strong);
+        paragraph.appendChild(document.createTextNode(value));
+
+        details.appendChild(paragraph);
+    });
 }
+
+const formularz = document.getElementById('formularz-zgloszenia');
+const poleDaty = document.getElementById('data');
+
+function dzisiejszaData() {
+    const now = new Date();
+    const rok = now.getFullYear();
+    const miesiac = String(now.getMonth() + 1).padStart(2, '0');
+    const dzien = String(now.getDate()).padStart(2, '0');
+
+    return `${rok}-${miesiac}-${dzien}`;
+}
+
+poleDaty.value = dzisiejszaData();
+poleDaty.max = dzisiejszaData();
+
+formularz.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const komunikat = document.getElementById('komunikat-formularza');
+
+    const nazwa = document.getElementById('nazwa').value.trim();
+    const kategoria = document.getElementById('kategoria').value;
+    const miejsce = document.getElementById('miejsce').value.trim();
+    const data = poleDaty.value;
+    const odbior = document.getElementById('odbior').value.trim();
+    const opis = document.getElementById('opis').value.trim();
+    const wartosc = document.getElementById('wartosc').value;
+
+    if (!nazwa || !kategoria || !miejsce || !data || !odbior) {
+        komunikat.textContent = 'Uzupełnij wszystkie wymagane pola.';
+        return;
+    }
+
+    if (data > dzisiejszaData()) {
+        komunikat.textContent = 'Data nie może być przyszła.';
+        return;
+    }
+
+    const nowyPrzedmiot = {
+        id: 'nowy-' + Date.now(),
+        nazwa: nazwa,
+        kategoria: kategoria,
+        miejsce: miejsce,
+        data: data,
+        odbior: odbior,
+        opis: opis,
+        wartosc: wartosc === '' ? null : Number(wartosc)
+    };
+
+    try {
+        const savedItems = JSON.parse(
+            localStorage.getItem('campusfind-items') || '[]'
+        );
+
+        savedItems.push(nowyPrzedmiot);
+
+        localStorage.setItem(
+            'campusfind-items',
+            JSON.stringify(savedItems)
+        );
+
+        items.push(nowyPrzedmiot);
+
+        renderItems();
+
+        formularz.reset();
+        poleDaty.value = dzisiejszaData();
+        poleDaty.max = dzisiejszaData();
+
+        komunikat.textContent = 'Zgłoszenie zostało dodane!';
+
+        location.hash = 'lista';
+
+    } catch (error) {
+        komunikat.textContent = 'Nie udało się zapisać zgłoszenia.';
+    }
+});
 
 window.addEventListener('hashchange', showView);
 
