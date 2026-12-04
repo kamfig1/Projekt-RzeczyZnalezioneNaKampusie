@@ -26,7 +26,6 @@
 
     <main id="glowna-tresc" tabindex="-1">
 
-        <!-- Ekran startowy -->
 
         <section id="start" class="view">
             <h1>Rzeczy znalezione na kampusie</h1>
@@ -84,7 +83,23 @@
 
             <p id="liczba-wynikow" role="status"></p>
 
-            <div id="lista-przedmiotow"></div>
+
+<div class="uklad-dwupanelowy">
+
+    <div id="lista-przedmiotow"></div>
+
+    <aside id="panel-podgladu"
+           aria-label="Podgląd wybranego przedmiotu">
+
+        <h2>Podgląd przedmiotu</h2>
+
+        <div id="podglad-przedmiotu">
+            <p>Wybierz przedmiot z listy, aby zobaczyć jego szczegóły.</p>
+        </div>
+
+    </aside>
+
+</div>
 
             <a href="#start">Wróć na start</a>
         </section>
