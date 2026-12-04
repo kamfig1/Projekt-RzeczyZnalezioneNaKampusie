@@ -34,14 +34,45 @@
             </div>
         </section>
 
-        <section id="lista" class="view" hidden>
-            <h1>Lista znalezionych rzeczy</h1>
-            <p>Przeglądaj przedmioty znalezione na kampusie.</p>
+      
+<section id="lista" class="view" hidden>
+    <h1>Lista znalezionych rzeczy</h1>
+    <p>Przeglądaj przedmioty znalezione na kampusie.</p>
 
-            <div id="lista-przedmiotow"></div>
+    <div class="filtry">
 
-            <a href="#start">Wróć na start</a>
-        </section>
+        <div class="pole-filtra">
+            <label for="wyszukiwarka">Szukaj przedmiotu</label>
+            <input type="search" id="wyszukiwarka"
+                   placeholder="np. klucze, telefon, plecak">
+        </div>
+
+        <div class="pole-filtra">
+            <label for="filtr-kategorii">Kategoria</label>
+            <select id="filtr-kategorii">
+                <option value="">Wszystkie kategorie</option>
+                <option value="Klucze">Klucze</option>
+                <option value="Elektronika">Elektronika</option>
+                <option value="Odzież">Odzież</option>
+                <option value="Dokumenty">Dokumenty</option>
+                <option value="Torby i plecaki">Torby i plecaki</option>
+                <option value="Inne">Inne</option>
+            </select>
+        </div>
+
+        <button type="button" id="wyczysc-filtry">
+            Wyczyść filtry
+        </button>
+
+    </div>
+
+    <p id="liczba-wynikow" role="status"></p>
+
+    <div id="lista-przedmiotow"></div>
+
+    <a href="#start">Wróć na start</a>
+</section>
+
 
         <section id="szczegoly" class="view" hidden>
     <h1>Szczegóły przedmiotu</h1>
