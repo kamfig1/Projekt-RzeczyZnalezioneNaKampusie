@@ -401,3 +401,17 @@ header a:focus-visible {
 }
 
 
+nav a {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+nav a.aktywny {
+    background-color: #456387;
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
