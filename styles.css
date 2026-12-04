@@ -415,3 +415,24 @@ nav a.aktywny {
 }
 
 
+.blad-pola {
+    color: #b91c1c;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.blad-pola:empty {
+    display: none;
+}
+
+#formularz-zgloszenia .pole-z-bledem {
+    border: 2px solid #b91c1c;
+    background-color: #fff5f5;
+}
+
+#formularz-zgloszenia .pole-z-bledem:focus {
+    outline: 2px solid #b91c1c;
+    outline-offset: 2px;
+}
+
+
