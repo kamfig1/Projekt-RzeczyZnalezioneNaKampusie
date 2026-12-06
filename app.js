@@ -72,7 +72,8 @@ function renderItems() {
 
 
 lista.innerHTML = '';
-
+document.getElementById('podglad-przedmiotu').textContent =
+    'Wybierz przedmiot z listy, aby zobaczyć jego szczegóły.';
 const szukanaFraza = document
     .getElementById('wyszukiwarka')
     .value.trim().toLowerCase();
@@ -129,9 +130,75 @@ wyniki.forEach(item => {
         link.href = '#szczegoly?id=' + encodeURIComponent(item.id);
         link.textContent = 'Zobacz szczegóły';
 
-        element.appendChild(link);
-        lista.appendChild(element);
+   
+const przyciskPodgladu = document.createElement('button');
+
+przyciskPodgladu.type = 'button';
+przyciskPodgladu.textContent = 'Pokaż podgląd';
+przyciskPodgladu.className = 'przycisk-podgladu';
+przyciskPodgladu.setAttribute('aria-pressed', 'false');
+
+przyciskPodgladu.addEventListener('click', function() {
+
+    document.querySelectorAll('.przedmiot').forEach(karta => {
+        karta.classList.remove('wybrany');
     });
+
+    document.querySelectorAll('.przycisk-podgladu')
+        .forEach(przycisk => {
+            przycisk.setAttribute('aria-pressed', 'false');
+            przycisk.textContent = 'Pokaż podgląd';
+        });
+
+    element.classList.add('wybrany');
+
+    przyciskPodgladu.setAttribute('aria-pressed', 'true');
+    przyciskPodgladu.textContent = 'Wybrany przedmiot';
+
+    pokazPodglad(item);
+});
+
+element.appendChild(przyciskPodgladu);
+element.appendChild(link);
+lista.appendChild(element);
+
+    });
+}
+
+function pokazPodglad(item) {
+    const podglad = document.getElementById('podglad-przedmiotu');
+
+    podglad.innerHTML = '';
+
+    const naglowek = document.createElement('h3');
+    naglowek.textContent = item.nazwa;
+    podglad.appendChild(naglowek);
+
+    const informacje = [
+        ['Kategoria', item.kategoria],
+        ['Miejsce znalezienia', item.miejsce],
+        ['Data znalezienia', item.data],
+        ['Miejsce odbioru', item.odbior],
+        ['Opis', item.opis || 'Brak opisu']
+    ];
+
+    informacje.forEach(([etykieta, wartosc]) => {
+        const akapit = document.createElement('p');
+        const strong = document.createElement('strong');
+
+        strong.textContent = etykieta + ': ';
+        akapit.appendChild(strong);
+        akapit.appendChild(document.createTextNode(wartosc));
+
+        podglad.appendChild(akapit);
+    });
+
+    const link = document.createElement('a');
+    link.href = '#szczegoly?id=' + encodeURIComponent(item.id);
+    link.textContent = 'Zobacz pełne szczegóły';
+    link.className = 'przycisk-szczegoly';
+
+    podglad.appendChild(link);
 }
 
 function showDetails(id) {
