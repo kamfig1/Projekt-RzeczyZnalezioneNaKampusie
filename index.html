@@ -15,7 +15,7 @@
     </a>
 
     <header>
-       <a class="brand" href="#start">CampusFind</a>
+        <a class="brand" href="#start">CampusFind</a>
 
         <nav aria-label="Nawigacja główna">
             <a href="#start">Start</a>
@@ -26,11 +26,13 @@
 
     <main id="glowna-tresc" tabindex="-1">
 
+        <!-- Ekran startowy -->
 
         <section id="start" class="view">
             <h1>Rzeczy znalezione na kampusie</h1>
 
             <div class="cards">
+
                 <article>
                     <p>Przeglądaj znalezione rzeczy</p>
                     <a href="#lista">Przejdź do listy</a>
@@ -40,11 +42,14 @@
                     <p>Zgłoś znalezioną rzecz</p>
                     <a href="#formularz">Dodaj zgłoszenie</a>
                 </article>
+
             </div>
         </section>
 
+        <!-- Lista znalezionych przedmiotów -->
 
         <section id="lista" class="view" hidden>
+
             <h1>Lista znalezionych rzeczy</h1>
 
             <p>Przeglądaj przedmioty znalezione na kampusie.</p>
@@ -52,19 +57,29 @@
             <div class="filtry">
 
                 <div class="pole-filtra">
+
                     <label for="wyszukiwarka">
                         Szukaj przedmiotu
                     </label>
 
-                    <input type="search" id="wyszukiwarka"
+                    <input type="search"
+                           id="wyszukiwarka"
                            placeholder="np. klucze, telefon, plecak">
+
                 </div>
 
                 <div class="pole-filtra">
-                    <label for="filtr-kategorii">Kategoria</label>
+
+                    <label for="filtr-kategorii">
+                        Kategoria
+                    </label>
 
                     <select id="filtr-kategorii">
-                        <option value="">Wszystkie kategorie</option>
+
+                        <option value="">
+                            Wszystkie kategorie
+                        </option>
+
                         <option value="Klucze">Klucze</option>
                         <option value="Akcesoria">Akcesoria</option>
                         <option value="Elektronika">Elektronika</option>
@@ -72,7 +87,9 @@
                         <option value="Dokumenty">Dokumenty</option>
                         <option value="Torby i plecaki">Torby i plecaki</option>
                         <option value="Inne">Inne</option>
+
                     </select>
+
                 </div>
 
                 <button type="button" id="wyczysc-filtry">
@@ -83,77 +100,87 @@
 
             <p id="liczba-wynikow" role="status"></p>
 
+            <!-- Jeden układ dwupanelowy -->
 
-<div class="uklad-dwupanelowy">
+            <div class="uklad-dwupanelowy">
 
+                <!-- Lewy panel: lista przedmiotów -->
 
-<div class="uklad-dwupanelowy">
+                <div id="lista-przedmiotow"></div>
 
-    <div id="lista-przedmiotow"></div>
+                <!-- Prawy panel: podgląd przedmiotu -->
 
-    <aside id="panel-podgladu"
-           aria-label="Podgląd wybranego przedmiotu">
+                <aside id="panel-podgladu"
+                       aria-label="Podgląd wybranego przedmiotu">
 
-        <h2>Podgląd przedmiotu</h2>
+                    <h2>Podgląd przedmiotu</h2>
 
-        <div id="podglad-przedmiotu">
-            <p>Wybierz przedmiot z listy, aby zobaczyć jego szczegóły.</p>
-        </div>
+                    <div id="podglad-przedmiotu">
 
-    </aside>
+                        <p>
+                            Wybierz przedmiot z listy,
+                            aby zobaczyć jego szczegóły.
+                        </p>
 
-</div>
+                    </div>
 
-    <aside id="panel-podgladu"
-           aria-label="Podgląd wybranego przedmiotu">
+                </aside>
 
-        <h2>Podgląd przedmiotu</h2>
-
-        <div id="podglad-przedmiotu">
-            <p>Wybierz przedmiot z listy, aby zobaczyć jego szczegóły.</p>
-        </div>
-
-    </aside>
-
-</div>
+            </div>
 
             <a href="#start">Wróć na start</a>
+
         </section>
 
-        <!-- Szczegóły przedmiotu -->
+        <!-- Ekran szczegółów przedmiotu -->
 
         <section id="szczegoly" class="view" hidden>
+
             <h1>Szczegóły przedmiotu</h1>
 
             <div id="dane-przedmiotu"></div>
 
             <a href="#lista">Wróć do listy</a>
+
         </section>
 
         <!-- Formularz zgłoszeniowy -->
 
         <section id="formularz" class="view" hidden>
+
             <h1>Zgłoś znalezioną rzecz</h1>
 
             <form id="formularz-zgloszenia" novalidate>
 
                 <p>Pola oznaczone gwiazdką (*) są obowiązkowe.</p>
 
-                <label for="nazwa">Nazwa przedmiotu *</label>
+                <!-- Nazwa -->
 
-                <input type="text" id="nazwa" required
+                <label for="nazwa">
+                    Nazwa przedmiotu *
+                </label>
+
+                <input type="text"
+                       id="nazwa"
+                       required
                        aria-describedby="blad-nazwa">
 
-                <span class="blad-pola" id="blad-nazwa"></span>
+                <span class="blad-pola"
+                      id="blad-nazwa"></span>
 
+                <!-- Kategoria -->
 
-                <label for="kategoria">Kategoria *</label>
+                <label for="kategoria">
+                    Kategoria *
+                </label>
 
-                <select id="kategoria" required
+                <select id="kategoria"
+                        required
                         aria-describedby="blad-kategoria">
 
                     <option value="">Wybierz kategorię</option>
                     <option value="Klucze">Klucze</option>
+                    <option value="Akcesoria">Akcesoria</option>
                     <option value="Elektronika">Elektronika</option>
                     <option value="Odzież">Odzież</option>
                     <option value="Dokumenty">Dokumenty</option>
@@ -162,57 +189,87 @@
 
                 </select>
 
-                <span class="blad-pola" id="blad-kategoria"></span>
+                <span class="blad-pola"
+                      id="blad-kategoria"></span>
 
+                <!-- Miejsce znalezienia -->
 
-                <label for="miejsce">Miejsce znalezienia *</label>
+                <label for="miejsce">
+                    Miejsce znalezienia *
+                </label>
 
-                <input type="text" id="miejsce" required
+                <input type="text"
+                       id="miejsce"
+                       required
                        aria-describedby="blad-miejsce">
 
-                <span class="blad-pola" id="blad-miejsce"></span>
+                <span class="blad-pola"
+                      id="blad-miejsce"></span>
 
+                <!-- Data znalezienia -->
 
-                <label for="data">Data znalezienia *</label>
+                <label for="data">
+                    Data znalezienia *
+                </label>
 
-                <input type="date" id="data" required
+                <input type="date"
+                       id="data"
+                       required
                        aria-describedby="blad-data">
 
-                <span class="blad-pola" id="blad-data"></span>
+                <span class="blad-pola"
+                      id="blad-data"></span>
 
+                <!-- Miejsce odbioru -->
 
-                <label for="odbior">Miejsce odbioru *</label>
+                <label for="odbior">
+                    Miejsce odbioru *
+                </label>
 
-                <input type="text" id="odbior" required
+                <input type="text"
+                       id="odbior"
+                       required
                        aria-describedby="blad-odbior">
 
-                <span class="blad-pola" id="blad-odbior"></span>
+                <span class="blad-pola"
+                      id="blad-odbior"></span>
 
+                <!-- Opis -->
 
-                <label for="opis">Opis przedmiotu</label>
+                <label for="opis">
+                    Opis przedmiotu
+                </label>
 
                 <textarea id="opis"></textarea>
 
+                <!-- Wartość szacunkowa -->
 
                 <label for="wartosc">
                     Wartość szacunkowa (zł)
                 </label>
 
-                <input type="number" id="wartosc" min="0" step="0.01"
+                <input type="number"
+                       id="wartosc"
+                       min="0"
+                       step="0.01"
                        aria-describedby="blad-wartosc">
 
-                <span class="blad-pola" id="blad-wartosc"></span>
+                <span class="blad-pola"
+                      id="blad-wartosc"></span>
 
+                <!-- Zapis zgłoszenia -->
 
                 <button type="submit">
                     Dodaj zgłoszenie
                 </button>
 
-                <p id="komunikat-formularza" role="status"></p>
+                <p id="komunikat-formularza"
+                   role="status"></p>
 
             </form>
 
             <a href="#start">Wróć na start</a>
+
         </section>
 
     </main>
